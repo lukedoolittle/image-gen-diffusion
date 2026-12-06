@@ -15,11 +15,18 @@ Both are latent diffusion models. Set `PROXYFIREFLY_SDXL_ID` or `PROXYFIREFLY_SD
 
 ## Run the studio
 
-Clone it into your projects folder:
+On your own machine, put the checkout in `~/Projects`:
 
 ```bash
-git clone https://github.com/lukedoolittle/ProxyFirefly.git ~/Projects/ProxyFirefly
+mkdir -p ~/Projects
+git clone <your ProxyFirefly repository URL> ~/Projects/ProxyFirefly
 cd ~/Projects/ProxyFirefly
+```
+
+This environment cannot see your laptop's home folder. The GitHub connection available here can read the `lukedoolittle` account and cannot create a repository, so the upload to github.com still needs a push from a machine where `gh` is logged in:
+
+```bash
+gh repo create ProxyFirefly --private --source=. --remote=github --push
 ```
 
 Python 3.11+ and Node 20+ are required. A CUDA GPU is optional. Apple Silicon uses the MPS device. CPU works and is slow.
